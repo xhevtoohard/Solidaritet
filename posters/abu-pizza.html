@@ -31,8 +31,7 @@
     .art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
 
     .eyebrow { margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 0.3em; color: var(--red-dark); }
-    .logo { display: block; width: 336px; height: auto; margin-top: 18px; }
-    .logo .hand { font-family: "Patrick Hand", cursive; fill: var(--ink); stroke: var(--ink); stroke-width: 4; }
+    .logo { display: block; width: 262px; height: auto; margin-top: 24px; }
 
     .delivery { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
     .delivery svg { width: 132px; height: auto; flex: none; }
@@ -83,7 +82,7 @@
         <clipPath id="pizzaSlice"><path d="M0 0 L-103.3 249.4 A270 270 0 0 1 -249.4 103.3 Z"/></clipPath>
       </defs>
 
-      <g transform="translate(742 282) rotate(8)">
+      <g transform="translate(764 278) rotate(8)">
         <use href="#pizza" clip-path="url(#pizzaRest)"/>
         <g transform="translate(-35.4 35.4)"><use href="#pizza" clip-path="url(#pizzaSlice)"/></g>
       </g>
@@ -107,15 +106,7 @@
 
     <p class="eyebrow">SPONSOR I JAVËS SË SOLIDARITETIT</p>
 
-    <!-- Abu Pizza logo (their HD file) with ABU and DELIVERY -->
-    <svg class="logo" viewBox="0 -165 1034 1015" role="img" aria-label="Abu Pizza Delivery">
-      <defs>
-        <path id="arcDelivery" d="M 118.3 599.6 A 460 460 0 0 0 915.1 599.6"/>
-      </defs>
-      <text class="hand" x="516.7" y="-22" text-anchor="middle" font-size="170">ABU</text>
-      <image href="abu-pizza-logo.png" x="0" y="0" width="1034" height="741"/>
-      <text class="hand" font-size="105"><textPath href="#arcDelivery" startOffset="50%" text-anchor="middle">DELIVERY</textPath></text>
-    </svg>
+    <img class="logo" src="abu-pizza-logo-full.png" alt="Abu Pizza Delivery">
 
     <div class="delivery">
       <svg viewBox="0 0 220 150" aria-hidden="true">
