@@ -16,6 +16,17 @@ const WHEEL_R = 168;
 const PEG_R = 157;
 const LABEL_R = 108;
 const MAX_HISTORY = 12;
+
+/* ---------- Host mode (the rig) ----------
+   When host mode is on, the wheel only stops on ×2 with RIG_WIN_CHANCE,
+   otherwise on a 0 slice. 0 means it never pays out.
+   Turn it on or off on a device:
+     - tap the logo in the header 3 times quickly, or
+     - press Shift + R (on a keyboard), or
+     - open the page once with ?rig=1 (on) or ?rig=0 (off).
+   The setting is saved on that device until you switch it off. */
+const RIG_WIN_CHANCE = 0;
+const RIG_STORAGE_KEY = 'wheel-host-mode';
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Elements ---------- */
@@ -30,6 +41,8 @@ const resultBox = $('result');
 const historyBox = $('historyBox');
 const historyList = $('history');
 const soundToggle = $('soundToggle');
+const wheelSvg = $('wheel');
+const headerLogo = $('headerLogo');
 
 /* ---------- Helpers ---------- */
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -178,6 +191,71 @@ document.querySelectorAll('.presets button').forEach((btn) => {
   });
 });
 
+/* ---------- Host mode ---------- */
+let rigged = false;
+let toastTimer = 0;
+
+function loadRig() {
+  try { rigged = localStorage.getItem(RIG_STORAGE_KEY) === '1'; } catch { rigged = false; }
+
+  const params = new URLSearchParams(location.search);
+  const fromUrl = params.get('rig');
+  if (fromUrl === '1' || fromUrl === '0') {
+    setRig(fromUrl === '1');
+    params.delete('rig');
+    const query = params.toString();
+    history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+  }
+  wheelSvg.classList.toggle('is-rigged', rigged);
+}
+
+function setRig(on) {
+  rigged = on;
+  try { localStorage.setItem(RIG_STORAGE_KEY, on ? '1' : '0'); } catch { /* storage blocked: keep for this visit only */ }
+  wheelSvg.classList.toggle('is-rigged', on);
+  showToast(on ? 'Host mode ON' : 'Host mode off');
+}
+
+function showToast(text) {
+  let toast = document.querySelector('.host-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'host-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.classList.add('is-shown');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 1400);
+}
+
+// Three quick taps on the header logo.
+let taps = 0;
+let tapTimer = 0;
+headerLogo.addEventListener('click', () => {
+  taps += 1;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { taps = 0; }, 600);
+  if (taps === 3) {
+    taps = 0;
+    setRig(!rigged);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.shiftKey && e.key.toLowerCase() === 'r' && !e.target.matches('input, textarea')) setRig(!rigged);
+});
+
+function pickSlice() {
+  if (!rigged) return randomInt(SLICES.length);
+  const wantWin = RIG_WIN_CHANCE > 0 && randomUnit() < RIG_WIN_CHANCE;
+  const pool = [];
+  SLICES.forEach((key, i) => {
+    if ((TYPES[key].multiplier > 1) === wantWin) pool.push(i);
+  });
+  return pool[randomInt(pool.length)];
+}
+
 /* ---------- Spin ---------- */
 let rotation = 0;
 let spinning = false;
@@ -206,8 +284,8 @@ function spin() {
   resultBox.className = 'result';
   resultBox.innerHTML = '<p class="result__hint">Spinning…</p>';
 
-  // Every slice has the same chance. The stop point inside the slice is random too.
-  const index = randomInt(SLICES.length);
+  // Normal mode: every slice has the same chance. The stop point inside the slice is random too.
+  const index = pickSlice();
   const offset = (randomUnit() - 0.5) * SLICE_DEG * 0.7;
   const target = -(index * SLICE_DEG + SLICE_DEG / 2 + offset);
   const turns = REDUCED_MOTION ? 1 : 5 + randomInt(3);
@@ -301,5 +379,6 @@ soundToggle.addEventListener('click', () => {
 
 /* ---------- Start ---------- */
 buildWheel();
+loadRig();
 setRotation(-SLICE_DEG / 2); // start with a slice centered on the pointer
 updateCalculator();

@@ -61,6 +61,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .masthead__logo {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
   width: 72px;
   height: 72px;
   flex: none;
@@ -144,6 +147,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ring-shadow { fill: var(--ink); }
 .ring { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
 .ring-dash { fill: var(--ink); }
+.is-rigged .ring-dash { fill: var(--roof); } /* small tell for the host */
 .ring-text {
   font-family: var(--font-display);
   font-size: 17px;
@@ -426,6 +430,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 0.8rem;
   opacity: 0.75;
 }
+
+/* Host mode on/off message */
+.host-toast {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.host-toast.is-shown { opacity: 1; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 860px) {
