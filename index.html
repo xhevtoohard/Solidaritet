@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin the Wheel · Gjimnazi “Xhevdet Doda”</title>
+  <meta name="description" content="Spin-the-wheel mini game with a winnings calculator for Gjimnazi “Xhevdet Doda”.">
+  <meta name="theme-color" content="#ECDA1C">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <img class="masthead__logo" src="assets/logo.webp" alt="Gjimnazi “Xhevdet Doda” school logo" width="72" height="72">
+    <div class="masthead__text">
+      <p class="masthead__school">Gjimnazi “Xhevdet Doda” · Rrota e Fatit</p>
+      <h1 class="masthead__title">Spin the <span>Wheel</span></h1>
+    </div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Sound on</button>
+  </header>
+
+  <main class="stage">
+    <section class="wheel-zone" aria-label="Wheel">
+      <svg class="wheel" id="wheel" viewBox="-270 -258 540 520" role="img" aria-labelledby="wheelTitle">
+        <title id="wheelTitle">Wheel with 8 equal slices: 4 pay ×2 and 4 pay 0</title>
+        <defs>
+          <path id="arcTop" d="M -217 0 A 217 217 0 0 1 217 0"/>
+          <path id="arcBottom" d="M -233 0 A 233 233 0 0 0 233 0"/>
+        </defs>
+
+        <!-- Outer ring, laid out like the school seal -->
+        <circle class="ring-shadow" cx="9" cy="11" r="246"/>
+        <circle class="ring" r="246"/>
+        <text class="ring-text"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Gjimnazi “Xhevdet Doda”</textPath></text>
+        <text class="ring-text"><textPath href="#arcBottom" startOffset="50%" text-anchor="middle">“Xhevdet Doda” High School</textPath></text>
+        <rect class="ring-dash" x="-233" y="-2.5" width="13" height="5" rx="1"/>
+
+        <!-- The sun from the logo; it turns slowly against the wheel -->
+        <g id="sun"><g class="sun" id="sunPulse"><polygon class="sun__star" id="sunStar"/></g></g>
+
+        <!-- Rotating part: slices, labels, pegs -->
+        <circle class="rotor-backing" r="168"/>
+        <g class="rotor" id="rotor"></g>
+        <circle class="rim" r="170"/>
+
+        <!-- Hub: the school logo, stays upright -->
+        <g class="hub" id="hub">
+          <circle class="hub__disc" r="58"/>
+          <image href="assets/logo.webp" x="-52" y="-52" width="104" height="104"/>
+        </g>
+
+        <!-- Pointer: the red-roofed house from the logo, pointing at the result -->
+        <g id="pointer">
+          <rect class="pointer__body" x="212" y="-21" width="50" height="42" rx="3"/>
+          <circle class="pointer__figure" cx="240" cy="0" r="7"/>
+          <path class="pointer__roof" d="M 216 -29 L 216 29 L 150 0 Z"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="panel" aria-labelledby="calcTitle">
+      <h2 class="panel__roof" id="calcTitle">Winnings calculator</h2>
+
+      <label class="bet" for="bet">
+        <span class="bet__label">Your bet — type any amount</span>
+        <span class="bet__field">
+          <span class="bet__currency" data-currency aria-hidden="true"></span>
+          <input class="bet__input" id="bet" type="text" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="12">
+        </span>
+      </label>
+
+      <div class="presets" role="group" aria-label="Quick amounts">
+        <button type="button" data-amount="1">1</button>
+        <button type="button" data-amount="2">2</button>
+        <button type="button" data-amount="5">5</button>
+        <button type="button" data-amount="10">10</button>
+        <button type="button" data-amount="20">20</button>
+        <button type="button" data-amount="50">50</button>
+        <button type="button" data-amount="" class="presets__clear">Clear</button>
+      </div>
+
+      <div class="outcomes">
+        <div class="outcome outcome--x2">
+          <span class="outcome__when">Lands on</span>
+          <span class="outcome__label">×2</span>
+          <span class="outcome__get">You get <strong id="payout-x2">—</strong></span>
+          <span class="outcome__diff" id="diff-x2">Type a bet</span>
+        </div>
+        <div class="outcome outcome--zero">
+          <span class="outcome__when">Lands on</span>
+          <span class="outcome__label">0</span>
+          <span class="outcome__get">You get <strong id="payout-zero">—</strong></span>
+          <span class="outcome__diff" id="diff-zero">Type a bet</span>
+        </div>
+      </div>
+
+      <button class="spin" id="spin" type="button">Spin</button>
+
+      <div class="result" id="result" aria-live="polite">
+        <p class="result__hint">Type a bet, then spin. You can also tap the logo in the middle.</p>
+      </div>
+
+      <div class="history" id="historyBox" hidden>
+        <h3 class="history__title">Last spins</h3>
+        <ol class="history__list" id="history"></ol>
+      </div>
+
+      <p class="fine">Fair spin: 8 equal slices, 4 × “×2” and 4 × “0”. Every spin is a 50/50 chance. This page keeps no balance — it only calculates.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
