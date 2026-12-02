@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <title>Rafuna Consulting · Sponsor poster</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@500;700;800&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=block" rel="stylesheet">
   <style>
     @page { size: A4; margin: 0; }
     :root {
-      --paper: #f6f4ef;
+      /* From the Rafuna Consulting logo */
+      --orange: #f06a1e;
+      --teal: #1196b6;
+      --teal-dark: #0e7b96;
       --navy: #15233a;
-      --navy-2: #22344f;
-      --brass: #a8844f;
+      --paper: #f6f4ef;
       --muted: #5d6676;
       --muted-dark: #aab4c3;
     }
@@ -20,73 +22,57 @@
       height: 1123px;
       background: var(--paper);
       color: var(--navy);
-      font-family: "Manrope", sans-serif;
+      font-family: "Montserrat", sans-serif;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     .poster { height: 100%; display: flex; flex-direction: column; }
 
-    .top { padding: 64px 66px 0; flex: 1; display: flex; flex-direction: column; }
-    .eyebrow {
-      margin: 0;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.3em;
-      color: var(--brass);
-    }
-    .name { margin: auto 0; padding: 40px 0; }
-    .name__main {
-      margin: 0;
-      font-family: "Fraunces", serif;
-      font-weight: 600;
-      font-size: 156px;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-    }
-    .name__sub {
+    .top {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 18px;
-      margin: 22px 0 0;
-      font-weight: 800;
-      font-size: 24px;
-      letter-spacing: 0.52em;
-    }
-    .name__sub::after { content: ""; flex: 1; height: 2px; background: var(--brass); }
-    .name__what { margin: 26px 0 0; font-size: 20px; font-weight: 500; color: var(--muted); }
-
-    .bottom {
-      padding: 52px 66px 44px;
+      flex-direction: column;
+      padding: 64px 66px 56px;
       background: var(--navy);
-      color: var(--paper);
+      color: #fff;
     }
-    .thanks__main {
-      margin: 0;
-      font-family: "Fraunces", serif;
-      font-weight: 500;
-      font-size: 46px;
-      line-height: 1.1;
-    }
-    .thanks__sub { margin: 12px 0 0; font-size: 17px; font-weight: 500; color: var(--muted-dark); }
+    .eyebrow { margin: 0; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: var(--orange); }
+    .brand { margin: auto 0; }
+    .logo { display: block; width: 100%; height: auto; }
+    .brand__what { margin: 30px 0 0 3px; font-size: 21px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted-dark); }
 
-    .visit { display: flex; align-items: center; gap: 34px; margin-top: 40px; }
-    .qr { flex: none; width: 176px; padding: 16px; border-radius: 18px; background: #fff; }
+    /* Two bands, like the chevrons in the logo */
+    .bands { height: 16px; background: linear-gradient(var(--orange) 0 50%, var(--teal) 50% 100%); }
+
+    .bottom { padding: 50px 66px 44px; }
+    .thanks__main { margin: 0; font-weight: 700; font-size: 38px; line-height: 1.18; letter-spacing: -0.01em; }
+    .thanks__sub { margin: 12px 0 0; font-size: 17px; font-weight: 500; color: var(--muted); }
+
+    .visit { display: flex; align-items: center; gap: 34px; margin-top: 38px; }
+    .qr {
+      flex: none;
+      width: 170px;
+      padding: 16px;
+      border: 1px solid #e2ded5;
+      border-radius: 18px;
+      background: #fff;
+    }
     .qr svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
-    .visit__title { margin: 0; font-family: "Fraunces", serif; font-weight: 600; font-size: 38px; }
-    .visit__sub { margin: 8px 0 0; font-size: 18px; font-weight: 700; }
-    .visit__url { margin: 6px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--brass); }
+    .visit__title { margin: 0; font-weight: 700; font-size: 32px; }
+    .visit__sub { margin: 8px 0 0; font-size: 18px; font-weight: 600; }
+    .visit__url { margin: 6px 0 0; font-size: 16px; font-weight: 700; letter-spacing: 0.03em; color: var(--teal-dark); }
 
     .footer {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 44px;
+      margin-top: 42px;
       padding-top: 22px;
-      border-top: 1px solid var(--navy-2);
+      border-top: 1px solid #dcd8ce;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.06em;
-      color: var(--muted-dark);
+      color: var(--muted);
     }
     .footer img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
   </style>
@@ -95,12 +81,19 @@
   <main class="poster">
     <section class="top">
       <p class="eyebrow">SPONSOR I JAVËS SË SOLIDARITETIT</p>
-      <div class="name">
-        <h1 class="name__main">Rafuna</h1>
-        <p class="name__sub">CONSULTING</p>
-        <p class="name__what">Kontabilitet &amp; konsulencë</p>
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 200 60" role="img" aria-label="Rafuna Consulting">
+  <polygon fill="#f06a1e" points="15.6,18.9 73.2,0.5 94.8,38.9 86.3,37.6 70.3,5.6 23,20.9"/>
+  <polygon fill="#1196b6" points="8.4,27.4 68,8.5 89.2,48.7 82,47.3 64.7,13.4 14.2,30.2"/>
+  <polygon fill="#ffffff" points="0.4,37 63.8,15.8 84,58.8"/>
+  <text x="105.6" y="43.3" fill="#ffffff" font-family="Montserrat" font-weight="600" font-size="20.2" textLength="90.4" lengthAdjust="spacing">RAFUNA</text>
+  <text x="105.9" y="58.1" fill="#ffffff" font-family="Montserrat" font-weight="300" font-size="14.8" textLength="90" lengthAdjust="spacing">CONSULTING</text>
+</svg>
+        <p class="brand__what">Kontabilitet &amp; konsulencë</p>
       </div>
     </section>
+
+    <div class="bands" aria-hidden="true"></div>
 
     <section class="bottom">
       <p class="thanks__main">Faleminderit që e përkrahni Javën e Solidaritetit.</p>
