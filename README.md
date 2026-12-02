@@ -2,11 +2,10 @@
 
 A small spin-the-wheel mini game with a winnings calculator, in the school logo's colours.
 
-- 8 equal slices: 4 × **×2** and 4 × **0**.
+- 8 equal slices: 3 × **×2** and 5 × **0**.
 - Type any bet. The calculator shows what you get for each result, and the payout after each spin.
 - No balance is stored. The page only does the maths.
-- Normal mode is fair: the browser's crypto random generator picks one of the 8 slices, each with the same chance.
-- Host mode (the rig) makes the wheel stop on 0 every time. See below.
+- Three host modes: **F** fair, **R** rigged (always 0), **W** always ×2. See below.
 
 ## Run it
 
@@ -15,20 +14,22 @@ The fonts load from Google Fonts. Offline, the page falls back to built-in fonts
 
 To put it online for free: in the repository on GitHub, go to **Settings → Pages**, set the source to this branch, and save.
 
-## Host mode (rigged wheel)
+## Host modes
 
-Made for a psychology class experiment with fake money. When host mode is on, the wheel always lands on a 0 slice.
+Made for a psychology class experiment with fake money.
 
-Turn it on or off:
+| Mode | What happens |
+| --- | --- |
+| **F** fair | Every slice has the same chance (3 in 8 to land on ×2). |
+| **R** rigged | Always lands on 0. |
+| **W** win | Always lands on ×2. |
 
-- Tap the logo in the header 3 times quickly (works on phones).
-- Press **Shift + R** on a keyboard.
-- Open the page once with `?rig=1` (on) or `?rig=0` (off). The page then removes this part from the address bar.
+**Double-tap the logo in the header** to switch F → R → W → F. A small letter shows in the bottom-left corner for a second.
+You can also open the page once with `?mode=f`, `?mode=r` or `?mode=w`. The page then removes this part from the address bar.
 
-The setting is saved on that device. A short "Host mode ON / off" message confirms each switch.
-When host mode is on, the small dash on the left of the wheel ring turns red.
+The mode is saved on that device. The small dash on the left of the wheel ring shows it: black = F, red = R, yellow = W.
 
-To let it pay out sometimes instead of never, set `RIG_WIN_CHANCE` at the top of `script.js` (for example `0.2` for 1 win in 5 spins).
+To let rigged mode pay out sometimes, set `RIG_WIN_CHANCE` at the top of `script.js` (for example `0.2` for 1 win in 5 spins).
 
 ## Change things
 

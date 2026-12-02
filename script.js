@@ -8,8 +8,8 @@ const TYPES = {
   zero: { label: '0', multiplier: 0 },
 };
 
-// Slices clockwise, starting just below the pointer. 4 × ×2 and 4 × 0.
-const SLICES = ['x2', 'zero', 'x2', 'zero', 'x2', 'zero', 'x2', 'zero'];
+// Slices clockwise, starting just below the pointer. 3 × ×2 and 5 × 0.
+const SLICES = ['x2', 'zero', 'zero', 'x2', 'zero', 'x2', 'zero', 'zero'];
 
 const SLICE_DEG = 360 / SLICES.length;
 const WHEEL_R = 168;
@@ -17,16 +17,17 @@ const PEG_R = 157;
 const LABEL_R = 108;
 const MAX_HISTORY = 12;
 
-/* ---------- Host mode (the rig) ----------
-   When host mode is on, the wheel only stops on ×2 with RIG_WIN_CHANCE,
-   otherwise on a 0 slice. 0 means it never pays out.
-   Turn it on or off on a device:
-     - tap the logo in the header 3 times quickly, or
-     - press Shift + R (on a keyboard), or
-     - open the page once with ?rig=1 (on) or ?rig=0 (off).
-   The setting is saved on that device until you switch it off. */
+/* ---------- Host modes ----------
+   F = fair:    every slice has the same chance.
+   R = rigged:  lands on ×2 only with RIG_WIN_CHANCE (0 = never pays out).
+   W = win:     always lands on ×2.
+   Double-tap the logo in the header to switch F → R → W → F.
+   A small letter in the bottom-left corner shows the new mode for a second.
+   You can also open the page once with ?mode=f, ?mode=r or ?mode=w.
+   The mode is saved on that device. */
 const RIG_WIN_CHANCE = 0;
-const RIG_STORAGE_KEY = 'wheel-host-mode';
+const MODE_ORDER = ['f', 'r', 'w'];
+const MODE_STORAGE_KEY = 'wheel-mode';
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Elements ---------- */
@@ -99,6 +100,10 @@ function buildWheel() {
     const [cx, cy] = polar(PEG_R, i * SLICE_DEG);
     svg('circle', { class: 'peg', cx, cy, r: 5 }, rotor);
   }
+
+  const count = (key) => SLICES.filter((k) => k === key).length;
+  $('wheelTitle').textContent = `Wheel with ${SLICES.length} equal slices: ${count('x2')} pay ×2 and ${count('zero')} pay 0`;
+  $('sliceInfo').textContent = `${SLICES.length} slices: ${count('x2')} × “×2” and ${count('zero')} × “0”.`;
 
   document.querySelectorAll('[data-currency]').forEach((n) => { n.textContent = CURRENCY; });
 }
@@ -191,29 +196,32 @@ document.querySelectorAll('.presets button').forEach((btn) => {
   });
 });
 
-/* ---------- Host mode ---------- */
-let rigged = false;
+/* ---------- Host modes ---------- */
+let mode = 'f';
 let toastTimer = 0;
 
-function loadRig() {
-  try { rigged = localStorage.getItem(RIG_STORAGE_KEY) === '1'; } catch { rigged = false; }
+function loadMode() {
+  try {
+    const saved = localStorage.getItem(MODE_STORAGE_KEY);
+    if (MODE_ORDER.includes(saved)) mode = saved;
+  } catch { /* storage blocked: stay on fair */ }
 
   const params = new URLSearchParams(location.search);
-  const fromUrl = params.get('rig');
-  if (fromUrl === '1' || fromUrl === '0') {
-    setRig(fromUrl === '1');
-    params.delete('rig');
+  const fromUrl = (params.get('mode') || '').toLowerCase();
+  if (MODE_ORDER.includes(fromUrl)) {
+    setMode(fromUrl, false);
+    params.delete('mode');
     const query = params.toString();
     history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
   }
-  wheelSvg.classList.toggle('is-rigged', rigged);
+  wheelSvg.dataset.mode = mode;
 }
 
-function setRig(on) {
-  rigged = on;
-  try { localStorage.setItem(RIG_STORAGE_KEY, on ? '1' : '0'); } catch { /* storage blocked: keep for this visit only */ }
-  wheelSvg.classList.toggle('is-rigged', on);
-  showToast(on ? 'Host mode ON' : 'Host mode off');
+function setMode(next, announce = true) {
+  mode = next;
+  try { localStorage.setItem(MODE_STORAGE_KEY, mode); } catch { /* keep for this visit only */ }
+  wheelSvg.dataset.mode = mode;
+  if (announce) showToast(mode.toUpperCase());
 }
 
 function showToast(text) {
@@ -221,34 +229,31 @@ function showToast(text) {
   if (!toast) {
     toast = document.createElement('div');
     toast.className = 'host-toast';
+    toast.setAttribute('aria-hidden', 'true');
     document.body.appendChild(toast);
   }
   toast.textContent = text;
   toast.classList.add('is-shown');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 1400);
+  toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 900);
 }
 
-// Three quick taps on the header logo.
-let taps = 0;
-let tapTimer = 0;
+// Double-tap (or double-click) the header logo to switch mode.
+let lastTap = 0;
 headerLogo.addEventListener('click', () => {
-  taps += 1;
-  clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => { taps = 0; }, 600);
-  if (taps === 3) {
-    taps = 0;
-    setRig(!rigged);
+  const now = performance.now();
+  if (now - lastTap < 400) {
+    lastTap = 0;
+    setMode(MODE_ORDER[(MODE_ORDER.indexOf(mode) + 1) % MODE_ORDER.length]);
+  } else {
+    lastTap = now;
   }
 });
 
-document.addEventListener('keydown', (e) => {
-  if (e.shiftKey && e.key.toLowerCase() === 'r' && !e.target.matches('input, textarea')) setRig(!rigged);
-});
-
 function pickSlice() {
-  if (!rigged) return randomInt(SLICES.length);
-  const wantWin = RIG_WIN_CHANCE > 0 && randomUnit() < RIG_WIN_CHANCE;
+  if (mode === 'f') return randomInt(SLICES.length);
+  const winChance = mode === 'w' ? 1 : RIG_WIN_CHANCE;
+  const wantWin = randomUnit() < winChance;
   const pool = [];
   SLICES.forEach((key, i) => {
     if ((TYPES[key].multiplier > 1) === wantWin) pool.push(i);
@@ -284,7 +289,7 @@ function spin() {
   resultBox.className = 'result';
   resultBox.innerHTML = '<p class="result__hint">Spinning…</p>';
 
-  // Normal mode: every slice has the same chance. The stop point inside the slice is random too.
+  // The slice follows the host mode. The stop point inside the slice is always random.
   const index = pickSlice();
   const offset = (randomUnit() - 0.5) * SLICE_DEG * 0.7;
   const target = -(index * SLICE_DEG + SLICE_DEG / 2 + offset);
@@ -379,6 +384,6 @@ soundToggle.addEventListener('click', () => {
 
 /* ---------- Start ---------- */
 buildWheel();
-loadRig();
+loadMode();
 setRotation(-SLICE_DEG / 2); // start with a slice centered on the pointer
 updateCalculator();
