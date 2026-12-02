@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <title>Abu Pizza · Sponsor poster</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@1,144,900,100&family=Patrick+Hand&family=Manrope:wght@500;700;800&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Manrope:wght@500;700;800&display=block" rel="stylesheet">
   <style>
     @page { size: A4; margin: 0; }
     :root {
       /* From the Abu Pizza logo */
-      --red: #bf3a2e;
-      --red-dark: #8c2219;
-      --yellow: #e2c75e;
+      --red: #d93939;
+      --red-dark: #b32a2a;   /* for small text, so it stays readable */
       --ink: #262122;
       --cream: #fbf4e6;
       --muted: #75685d;
@@ -31,19 +30,9 @@
     .poster > * { position: relative; z-index: 1; }
     .art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
 
-    .eyebrow { margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 0.3em; color: var(--red); }
-    .logo { display: block; width: 318px; height: auto; margin-top: 20px; }
-    .logo .hand { font-family: "Patrick Hand", cursive; fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; }
-    .logo .script {
-      font-family: "Fraunces", serif;
-      font-style: italic;
-      font-weight: 900;
-      fill: #fff;
-      stroke: var(--red-dark);
-      stroke-width: 7;
-      paint-order: stroke;
-      stroke-linejoin: round;
-    }
+    .eyebrow { margin: 0; font-weight: 800; font-size: 13px; letter-spacing: 0.3em; color: var(--red-dark); }
+    .logo { display: block; width: 336px; height: auto; margin-top: 18px; }
+    .logo .hand { font-family: "Patrick Hand", cursive; fill: var(--ink); stroke: var(--ink); stroke-width: 4; }
 
     .delivery { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
     .delivery svg { width: 132px; height: auto; flex: none; }
@@ -118,31 +107,14 @@
 
     <p class="eyebrow">SPONSOR I JAVËS SË SOLIDARITETIT</p>
 
-    <!-- Abu Pizza logo, redrawn as vector -->
-    <svg class="logo" viewBox="0 30 500 480" role="img" aria-label="Abu Pizza Delivery">
+    <!-- Abu Pizza logo (their HD file) with ABU and DELIVERY -->
+    <svg class="logo" viewBox="0 -165 1034 1015" role="img" aria-label="Abu Pizza Delivery">
       <defs>
-        <path id="arcDelivery" d="M 69 374 A 200 200 0 0 0 431 374"/>
+        <path id="arcDelivery" d="M 118.3 599.6 A 460 460 0 0 0 915.1 599.6"/>
       </defs>
-      <text class="hand" x="250" y="118" text-anchor="middle" font-size="92">ABU</text>
-      <g fill="none" stroke="var(--red-dark)" stroke-width="3" stroke-linecap="round">
-        <path d="M 94.1 217.3 A 172 172 0 0 1 158.9 144.1"/>
-        <path d="M 341.1 144.1 A 172 172 0 0 1 405.9 217.3"/>
-      </g>
-      <circle cx="250" cy="290" r="142" fill="#f6e8cb"/>
-      <g opacity="0.6">
-        <circle cx="200" cy="190" r="17" fill="#cf5a45"/><circle cx="292" cy="180" r="15" fill="#cf5a45"/><circle cx="246" cy="214" r="9" fill="#7ea24c"/>
-        <circle cx="168" cy="226" r="8" fill="#e0b84a"/><circle cx="330" cy="222" r="9" fill="#7ea24c"/>
-        <circle cx="205" cy="392" r="16" fill="#cf5a45"/><circle cx="292" cy="398" r="14" fill="#cf5a45"/><circle cx="250" cy="372" r="8" fill="#7ea24c"/>
-        <circle cx="330" cy="362" r="8" fill="#e0b84a"/><circle cx="170" cy="358" r="9" fill="#7ea24c"/>
-      </g>
-      <circle cx="250" cy="290" r="150" fill="none" stroke="var(--yellow)" stroke-width="16"/>
-      <circle cx="250" cy="290" r="158.5" fill="none" stroke="#c4a73e" stroke-width="1.5"/>
-      <circle cx="250" cy="290" r="141.5" fill="none" stroke="#c4a73e" stroke-width="1.5"/>
-      <path d="M6 246 C140 222 360 222 494 246 L476 300 L494 354 C360 330 140 330 6 354 L24 300 Z" fill="var(--red-dark)" transform="translate(0 8)"/>
-      <path d="M6 246 C140 222 360 222 494 246 L476 300 L494 354 C360 330 140 330 6 354 L24 300 Z" fill="var(--red)"/>
-      <path d="M36 252 C150 233 350 233 464 252" fill="none" stroke="#d9584a" stroke-width="3" stroke-linecap="round"/>
-      <text class="script" x="250" y="330" text-anchor="middle" font-size="112">Pizza</text>
-      <text class="hand" font-size="46"><textPath href="#arcDelivery" startOffset="50%" text-anchor="middle">DELIVERY</textPath></text>
+      <text class="hand" x="516.7" y="-22" text-anchor="middle" font-size="170">ABU</text>
+      <image href="abu-pizza-logo.png" x="0" y="0" width="1034" height="741"/>
+      <text class="hand" font-size="105"><textPath href="#arcDelivery" startOffset="50%" text-anchor="middle">DELIVERY</textPath></text>
     </svg>
 
     <div class="delivery">
